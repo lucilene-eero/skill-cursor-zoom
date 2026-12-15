@@ -1,11 +1,11 @@
 ---
-name: cursor-zoom-demo
+name: cursor-zoom
 description: Record Cursorful / Screen Studio-style demo videos of a website or local web app — scripted browser actions with a visible animated cursor, click ripples, smooth auto-zoom on each click/typing area, and optional gradient background with rounded corners. Also adds auto-zoom to an existing recording given click times. Use when the user asks to record a demo, walkthrough, tutorial video, or "vídeo com zoom no cursor", or to add zoom effects to a screen recording. Local only (Playwright + system Chrome + ffmpeg); nothing is uploaded.
 ---
 
-# Cursor Zoom Demo
+# Cursor Zoom
 
-Two scripts in `~/.claude/skills/cursor-zoom-demo/scripts/`:
+Two scripts in `~/.claude/skills/cursor-zoom/scripts/`:
 
 1. `record.mjs`: drives Google Chrome through a list of steps and records the viewport. It draws a fake cursor and click ripples (headless recordings have no real cursor) and writes `raw.mp4` (2x Retina capture, CRF 12) + `events.json` (normalized click positions and timestamps).
 2. `autozoom.py`: reads `events.json`, zooms into each click/typing area with ease-in-out, pans between nearby actions, and zooms out after. Optional `--bg` frames the video on a color or gradient with rounded corners. Exports MP4 (H.264), and GIF with `--gif`.
@@ -28,12 +28,12 @@ Two scripts in `~/.claude/skills/cursor-zoom-demo/scripts/`:
    Actions: `goto{url}`, `click`/`hover`/`focus{selector|text}`, `fill{selector,text,delay?}`, `press{key}`, `scroll{y}`, `wait{ms}`, `waitFor{selector|text}`. Per-step `hold` (ms pause after, default 600) and `zoom:false`. Selectors are Playwright locators (CSS, `text=…`, `role=button[name="…"]`).
 3. Record (run from the skill dir so `playwright-core` resolves):
    ```bash
-   cd ~/.claude/skills/cursor-zoom-demo && node scripts/record.mjs <dir>/steps.json <dir> [--width 1440 --height 770] [--headed]
+   cd ~/.claude/skills/cursor-zoom && node scripts/record.mjs <dir>/steps.json <dir> [--width 1440 --height 770] [--headed]
    ```
    If a selector fails, fix it and re-run. A full re-run is cheap.
 4. Render:
    ```bash
-   python3 ~/.claude/skills/cursor-zoom-demo/scripts/autozoom.py <dir>/raw.mp4 <dir>/events.json <dir>/demo.mp4 \
+   python3 ~/.claude/skills/cursor-zoom/scripts/autozoom.py <dir>/raw.mp4 <dir>/events.json <dir>/demo.mp4 \
      [--zoom 1.8] [--bg "#1e1b4b,#7c3aed"] [--gif]
    ```
    **Cursorful look (default choice for demos):** add `--window`. It draws a macOS browser window (traffic lights, back/forward, URL pill, shadow) on a wallpaper and zooms the whole composition. The URL bar follows the navigations logged by `record.mjs`. Options: `--full-url` (host+path, default host only), `--url example.com` (fixed or for hand-written events), `--theme light`, `--bg "c0,c1"` or `--bg-image wall.jpg` (default: purple/red macOS-like gradient), `--aspect 16:9|none`. Recording at the default 1440x770 makes the window fill a 16:9 canvas nicely.

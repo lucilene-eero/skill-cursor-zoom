@@ -1,0 +1,9 @@
+{"steps":[
+  {"action":"goto","url":"https://en.wikipedia.org/wiki/Main_Page","hold":1200},
+  {"action":"click","selector":"input[name=search]"},
+  {"action":"fill","selector":"input[name=search]","text":"Screencast","delay":90},
+  {"action":"press","key":"Enter","hold":1800},
+  {"action":"scroll","y":500,"hold":1200},
+  {"action":"hover","selector":"#mw-content-text p a >> nth=2","hold":1500},
+  {"action":"wait","ms":800}
+]}
