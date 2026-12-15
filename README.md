@@ -4,7 +4,13 @@ A Claude Code skill that records Screen Studio-style demo videos of a website or
 
 ![Demo: searching Wikipedia](docs/demo/demo.gif)
 
-[Full-quality MP4](docs/demo/demo.mp4) · [Steps used for this recording](docs/demo/steps.json)
+[Full-quality MP4](docs/demo/demo.mp4)
+
+Prompt used for this recording:
+
+> Use /cursor-zoom to record a demo of en.wikipedia.org: search for "Screencast", open the article, scroll down a bit and hover over a link in the first paragraph. Use the browser window frame and also export a GIF.
+
+From that prompt, Claude wrote these [steps](docs/demo/steps.json), recorded the browser and rendered the zoomed video.
 
 Everything runs locally (Playwright + system Google Chrome + ffmpeg). Nothing is uploaded.
 
